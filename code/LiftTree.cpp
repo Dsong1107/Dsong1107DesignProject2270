@@ -162,3 +162,12 @@ double LiftTree::estimateOneRepMax(const std::string& name) const {
     }
     return best;
 }
+
+double LiftTree::totalVolume(const std::string& name) const {
+    const ExerciseNode* node = findExercise(name);
+    if (node == nullptr) return 0.0;
+    double total = 0.0;
+    for (const SetEntry& s : node->sets)
+        total += s.weight * s.reps;
+    return total;
+}
