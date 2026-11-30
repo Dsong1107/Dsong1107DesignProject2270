@@ -144,3 +144,21 @@ bool LiftTree::bestSet(const std::string& name, SetEntry& out) const {
         if (isBetter(s, out)) out = s;
     return true;
 }
+
+// Epley. A single-rep set already IS a one-rep max, so return it unscaled
+// rather than inflating it by the formula's 1 + 1/30 factor.
+static double epley(const SetEntry& s) {
+    if (s.reps == 1) return s.weight;
+    return s.weight * (1.0 + s.reps / 30.0);
+}
+
+double LiftTree::estimateOneRepMax(const std::string& name) const {
+    const ExerciseNode* node = findExercise(name);
+    if (node == nullptr) return 0.0;
+    double best = 0.0;
+    for (const SetEntry& s : node->sets) {
+        double estimate = epley(s);
+        if (estimate > best) best = estimate;
+    }
+    return best;
+}

@@ -45,6 +45,7 @@ public:
 
     // --- computation ---
     bool   bestSet(const std::string& name, SetEntry& out) const;
+    double estimateOneRepMax(const std::string& name) const;
 
     // --- io ---
     int  loadFromCSV(const std::string& path);
