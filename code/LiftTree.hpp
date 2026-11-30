@@ -1,0 +1,47 @@
+#ifndef LIFTTREE_HPP
+#define LIFTTREE_HPP
+
+#include <iosfwd>
+#include <string>
+#include <vector>
+
+// One logged set. One row of the CSV is one SetEntry.
+struct SetEntry {
+    std::string date;
+    double weight;
+    int reps;
+};
+
+// One BST node: an exercise, keyed by name, plus every set logged for it.
+struct ExerciseNode {
+    std::string name;
+    std::vector<SetEntry> sets;
+    ExerciseNode* left  = nullptr;
+    ExerciseNode* right = nullptr;
+};
+
+// Binary search tree of exercises, keyed on exercise name.
+// Query methods return values and print nothing; display methods take an
+// ostream so tests can assert against a stringstream instead of stdout.
+class LiftTree {
+public:
+    LiftTree();
+    ~LiftTree();
+
+    // owns raw nodes, so copying is disabled rather than silently double-freeing
+    LiftTree(const LiftTree&) = delete;
+    LiftTree& operator=(const LiftTree&) = delete;
+
+    // --- structure ---
+    bool isEmpty() const;
+    int  exerciseCount() const;
+
+
+private:
+    ExerciseNode* root;
+
+    static void destroy(ExerciseNode* node);
+    static int  count(const ExerciseNode* node);
+};
+
+#endif // LIFTTREE_HPP
