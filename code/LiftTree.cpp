@@ -129,3 +129,18 @@ int LiftTree::loadFromCSV(const std::string& path) {
         if (parseRow(line, name, set) && addSet(name, set)) ++loaded;
     return loaded;
 }
+
+// Heavier wins; on equal weight, more reps wins.
+static bool isBetter(const SetEntry& a, const SetEntry& b) {
+    if (a.weight != b.weight) return a.weight > b.weight;
+    return a.reps > b.reps;
+}
+
+bool LiftTree::bestSet(const std::string& name, SetEntry& out) const {
+    const ExerciseNode* node = findExercise(name);
+    if (node == nullptr || node->sets.empty()) return false;
+    out = node->sets.front();
+    for (const SetEntry& s : node->sets)
+        if (isBetter(s, out)) out = s;
+    return true;
+}

@@ -43,6 +43,9 @@ public:
     // --- lookup ---
     const ExerciseNode* findExercise(const std::string& name) const;
 
+    // --- computation ---
+    bool   bestSet(const std::string& name, SetEntry& out) const;
+
     // --- io ---
     int  loadFromCSV(const std::string& path);
     void displayAll(std::ostream& os) const;
