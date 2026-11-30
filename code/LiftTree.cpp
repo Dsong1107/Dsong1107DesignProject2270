@@ -62,3 +62,10 @@ ExerciseNode* LiftTree::findNode(ExerciseNode* node, const std::string& name) {
 const ExerciseNode* LiftTree::findExercise(const std::string& name) const {
     return findNode(root, name);
 }
+
+bool LiftTree::addSet(const std::string& name, const SetEntry& set) {
+    if (set.weight <= 0 || set.reps < 1) return false;
+    addExercise(name);
+    findNode(root, name)->sets.push_back(set);
+    return true;
+}
