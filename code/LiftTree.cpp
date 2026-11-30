@@ -52,3 +52,13 @@ bool LiftTree::addExercise(const std::string& name) {
     root = insert(root, name, added);
     return added;
 }
+
+ExerciseNode* LiftTree::findNode(ExerciseNode* node, const std::string& name) {
+    if (node == nullptr || node->name == name) return node;
+    if (name < node->name) return findNode(node->left, name);
+    return findNode(node->right, name);
+}
+
+const ExerciseNode* LiftTree::findExercise(const std::string& name) const {
+    return findNode(root, name);
+}

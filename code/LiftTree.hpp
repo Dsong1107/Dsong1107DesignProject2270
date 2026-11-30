@@ -39,11 +39,15 @@ public:
     // --- mutation ---
     bool addExercise(const std::string& name);
 
+    // --- lookup ---
+    const ExerciseNode* findExercise(const std::string& name) const;
+
 
 private:
     ExerciseNode* root;
 
     static ExerciseNode* insert(ExerciseNode* node, const std::string& name, bool& added);
+    static ExerciseNode* findNode(ExerciseNode* node, const std::string& name);
     static void destroy(ExerciseNode* node);
     static int  count(const ExerciseNode* node);
 };
