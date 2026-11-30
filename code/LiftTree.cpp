@@ -90,3 +90,13 @@ void LiftTree::displayAll(std::ostream& os) const {
     }
     inorder(root, os);
 }
+
+void LiftTree::displayExercise(const std::string& name, std::ostream& os) const {
+    const ExerciseNode* node = findExercise(name);
+    if (node == nullptr) {
+        os << "Exercise not found: " << name << "\n";
+        return;
+    }
+    os << node->name << "\n";
+    printSets(node, os);
+}

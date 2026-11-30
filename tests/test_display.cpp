@@ -42,3 +42,19 @@ TEST(DisplayAll, PrintsASetUnderItsExercise) {
     log.displayAll(out);
     EXPECT_NE(std::string::npos, out.str().find("265 x 5"));
 }
+
+TEST(DisplayExercise, ReportsMissingExercise) {
+    LiftTree log;
+    std::stringstream out;
+    log.displayExercise("Squat", out);
+    EXPECT_EQ("Exercise not found: Squat\n", out.str());
+}
+
+TEST(DisplayExercise, PrintsOnlyTheRequestedExercise) {
+    LiftTree log;
+    log.addExercise("Squat");
+    log.addExercise("Deadlift");
+    std::stringstream out;
+    log.displayExercise("Squat", out);
+    EXPECT_EQ(std::string::npos, out.str().find("Deadlift"));
+}

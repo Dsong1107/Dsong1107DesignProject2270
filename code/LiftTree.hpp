@@ -45,6 +45,7 @@ public:
 
     // --- io ---
     void displayAll(std::ostream& os) const;
+    void displayExercise(const std::string& name, std::ostream& os) const;
 
 private:
     ExerciseNode* root;
