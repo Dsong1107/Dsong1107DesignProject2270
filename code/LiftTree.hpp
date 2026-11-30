@@ -44,6 +44,7 @@ public:
     const ExerciseNode* findExercise(const std::string& name) const;
 
     // --- io ---
+    int  loadFromCSV(const std::string& path);
     void displayAll(std::ostream& os) const;
     void displayExercise(const std::string& name, std::ostream& os) const;
 

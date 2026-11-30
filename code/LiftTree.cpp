@@ -100,3 +100,32 @@ void LiftTree::displayExercise(const std::string& name, std::ostream& os) const 
     os << node->name << "\n";
     printSets(node, os);
 }
+
+// Parses an entire field as a number. Fails on trailing junk, which is how the
+// CSV header row and any non-numeric cell get rejected without a special case.
+template <typename T>
+static bool parseNumber(const std::string& text, T& out) {
+    std::istringstream in(text);
+    in >> out;
+    return !in.fail() && in.eof();
+}
+
+static bool parseRow(const std::string& line, std::string& name, SetEntry& set) {
+    std::istringstream in(line);
+    std::string weightText, repsText;
+    if (!std::getline(in, name, ',')) return false;
+    if (!std::getline(in, set.date, ',')) return false;
+    if (!std::getline(in, weightText, ',')) return false;
+    if (!std::getline(in, repsText)) return false;
+    return parseNumber(weightText, set.weight) && parseNumber(repsText, set.reps);
+}
+
+int LiftTree::loadFromCSV(const std::string& path) {
+    std::ifstream file(path);
+    std::string line, name;
+    SetEntry set;
+    int loaded = 0;
+    while (std::getline(file, line))
+        if (parseRow(line, name, set) && addSet(name, set)) ++loaded;
+    return loaded;
+}
