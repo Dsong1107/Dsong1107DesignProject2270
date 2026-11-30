@@ -1,0 +1,181 @@
+$ cmake .. && make
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/danielsong/Desktop/DesignProject2270/build
+[ 34%] Built target gtest_main
+[ 82%] Built target run_tests
+[ 91%] Built target gmock
+[100%] Built target gmock_main
+
+$ ./run_tests
+Running main() from /Users/danielsong/Desktop/DesignProject2270/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 66 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from AddExercise
+[ RUN      ] AddExercise.ReturnsTrueForNewExercise
+[       OK ] AddExercise.ReturnsTrueForNewExercise (0 ms)
+[ RUN      ] AddExercise.TreeIsNotEmptyAfterAdd
+[       OK ] AddExercise.TreeIsNotEmptyAfterAdd (0 ms)
+[ RUN      ] AddExercise.CountIsOneAfterOneAdd
+[       OK ] AddExercise.CountIsOneAfterOneAdd (0 ms)
+[ RUN      ] AddExercise.ReturnsFalseForDuplicate
+[       OK ] AddExercise.ReturnsFalseForDuplicate (0 ms)
+[ RUN      ] AddExercise.DuplicateDoesNotIncreaseCount
+[       OK ] AddExercise.DuplicateDoesNotIncreaseCount (0 ms)
+[ RUN      ] AddExercise.StoresDistinctExercisesSeparately
+[       OK ] AddExercise.StoresDistinctExercisesSeparately (0 ms)
+[----------] 6 tests from AddExercise (0 ms total)
+
+[----------] 11 tests from AddSet
+[ RUN      ] AddSet.ReturnsTrueForValidSet
+[       OK ] AddSet.ReturnsTrueForValidSet (0 ms)
+[ RUN      ] AddSet.CreatesExerciseWhenAbsent
+[       OK ] AddSet.CreatesExerciseWhenAbsent (0 ms)
+[ RUN      ] AddSet.StoresOneSet
+[       OK ] AddSet.StoresOneSet (0 ms)
+[ RUN      ] AddSet.StoresTheWeight
+[       OK ] AddSet.StoresTheWeight (0 ms)
+[ RUN      ] AddSet.StoresTheReps
+[       OK ] AddSet.StoresTheReps (0 ms)
+[ RUN      ] AddSet.AppendsSecondSetToSameExercise
+[       OK ] AddSet.AppendsSecondSetToSameExercise (0 ms)
+[ RUN      ] AddSet.DoesNotCreateSecondExerciseNode
+[       OK ] AddSet.DoesNotCreateSecondExerciseNode (0 ms)
+[ RUN      ] AddSet.RejectsZeroWeight
+[       OK ] AddSet.RejectsZeroWeight (0 ms)
+[ RUN      ] AddSet.RejectsNegativeWeight
+[       OK ] AddSet.RejectsNegativeWeight (0 ms)
+[ RUN      ] AddSet.RejectsZeroReps
+[       OK ] AddSet.RejectsZeroReps (0 ms)
+[ RUN      ] AddSet.RejectedSetCreatesNoExercise
+[       OK ] AddSet.RejectedSetCreatesNoExercise (0 ms)
+[----------] 11 tests from AddSet (0 ms total)
+
+[----------] 6 tests from BestSet
+[ RUN      ] BestSet.ReturnsFalseForMissingExercise
+[       OK ] BestSet.ReturnsFalseForMissingExercise (0 ms)
+[ RUN      ] BestSet.ReturnsFalseForExerciseWithNoSets
+[       OK ] BestSet.ReturnsFalseForExerciseWithNoSets (0 ms)
+[ RUN      ] BestSet.ReturnsTrueWhenSetsExist
+[       OK ] BestSet.ReturnsTrueWhenSetsExist (0 ms)
+[ RUN      ] BestSet.ReturnsTheOnlySet
+[       OK ] BestSet.ReturnsTheOnlySet (0 ms)
+[ RUN      ] BestSet.PicksTheHeaviestSet
+[       OK ] BestSet.PicksTheHeaviestSet (0 ms)
+[ RUN      ] BestSet.BreaksWeightTieWithMoreReps
+[       OK ] BestSet.BreaksWeightTieWithMoreReps (0 ms)
+[----------] 6 tests from BestSet (0 ms total)
+
+[----------] 7 tests from DeleteSet
+[ RUN      ] DeleteSet.ReturnsFalseForMissingExercise
+[       OK ] DeleteSet.ReturnsFalseForMissingExercise (0 ms)
+[ RUN      ] DeleteSet.ReturnsFalseForMissingDate
+[       OK ] DeleteSet.ReturnsFalseForMissingDate (0 ms)
+[ RUN      ] DeleteSet.ReturnsTrueWhenRemoved
+[       OK ] DeleteSet.ReturnsTrueWhenRemoved (0 ms)
+[ RUN      ] DeleteSet.RemovesTheSetFromTheList
+[       OK ] DeleteSet.RemovesTheSetFromTheList (0 ms)
+[ RUN      ] DeleteSet.KeepsTheExerciseNodeWhenItsLastSetGoes
+[       OK ] DeleteSet.KeepsTheExerciseNodeWhenItsLastSetGoes (0 ms)
+[ RUN      ] DeleteSet.RemovesOnlyTheMatchingSet
+[       OK ] DeleteSet.RemovesOnlyTheMatchingSet (0 ms)
+[ RUN      ] DeleteSet.LeavesTheSurvivingSetIntact
+[       OK ] DeleteSet.LeavesTheSurvivingSetIntact (0 ms)
+[----------] 7 tests from DeleteSet (0 ms total)
+
+[----------] 4 tests from DisplayAll
+[ RUN      ] DisplayAll.EmptyTreeReportsNoExercises
+[       OK ] DisplayAll.EmptyTreeReportsNoExercises (0 ms)
+[ RUN      ] DisplayAll.ListsExercisesAlphabetically
+[       OK ] DisplayAll.ListsExercisesAlphabetically (0 ms)
+[ RUN      ] DisplayAll.IncludesEveryExercise
+[       OK ] DisplayAll.IncludesEveryExercise (0 ms)
+[ RUN      ] DisplayAll.PrintsASetUnderItsExercise
+[       OK ] DisplayAll.PrintsASetUnderItsExercise (0 ms)
+[----------] 4 tests from DisplayAll (0 ms total)
+
+[----------] 2 tests from DisplayExercise
+[ RUN      ] DisplayExercise.ReportsMissingExercise
+[       OK ] DisplayExercise.ReportsMissingExercise (0 ms)
+[ RUN      ] DisplayExercise.PrintsOnlyTheRequestedExercise
+[       OK ] DisplayExercise.PrintsOnlyTheRequestedExercise (0 ms)
+[----------] 2 tests from DisplayExercise (0 ms total)
+
+[----------] 6 tests from FindExercise
+[ RUN      ] FindExercise.ReturnsNullOnEmptyTree
+[       OK ] FindExercise.ReturnsNullOnEmptyTree (0 ms)
+[ RUN      ] FindExercise.FindsTheRootExercise
+[       OK ] FindExercise.FindsTheRootExercise (0 ms)
+[ RUN      ] FindExercise.ReturnsTheMatchingName
+[       OK ] FindExercise.ReturnsTheMatchingName (0 ms)
+[ RUN      ] FindExercise.ReturnsNullForMissingExercise
+[       OK ] FindExercise.ReturnsNullForMissingExercise (0 ms)
+[ RUN      ] FindExercise.FindsExerciseInLeftSubtree
+[       OK ] FindExercise.FindsExerciseInLeftSubtree (0 ms)
+[ RUN      ] FindExercise.FindsExerciseInRightSubtree
+[       OK ] FindExercise.FindsExerciseInRightSubtree (0 ms)
+[----------] 6 tests from FindExercise (0 ms total)
+
+[----------] 11 tests from LoadFromCSV
+[ RUN      ] LoadFromCSV.MissingFileLoadsNothing
+[       OK ] LoadFromCSV.MissingFileLoadsNothing (0 ms)
+[ RUN      ] LoadFromCSV.MissingFileLeavesTreeEmpty
+[       OK ] LoadFromCSV.MissingFileLeavesTreeEmpty (0 ms)
+[ RUN      ] LoadFromCSV.ReturnsNumberOfRowsLoaded
+[       OK ] LoadFromCSV.ReturnsNumberOfRowsLoaded (0 ms)
+[ RUN      ] LoadFromCSV.SkipsTheHeaderRow
+[       OK ] LoadFromCSV.SkipsTheHeaderRow (0 ms)
+[ RUN      ] LoadFromCSV.GroupsRowsByExercise
+[       OK ] LoadFromCSV.GroupsRowsByExercise (0 ms)
+[ RUN      ] LoadFromCSV.CollectsRepeatedExerciseIntoOneNode
+[       OK ] LoadFromCSV.CollectsRepeatedExerciseIntoOneNode (0 ms)
+[ RUN      ] LoadFromCSV.SkipsRowWithNonNumericWeight
+[       OK ] LoadFromCSV.SkipsRowWithNonNumericWeight (0 ms)
+[ RUN      ] LoadFromCSV.SkipsRowWithTooFewFields
+[       OK ] LoadFromCSV.SkipsRowWithTooFewFields (0 ms)
+[ RUN      ] LoadFromCSV.KeepsLoadingAfterABadRow
+[       OK ] LoadFromCSV.KeepsLoadingAfterABadRow (0 ms)
+[ RUN      ] LoadFromCSV.LoadsTheSuppliedDataSet
+[       OK ] LoadFromCSV.LoadsTheSuppliedDataSet (0 ms)
+[ RUN      ] LoadFromCSV.SuppliedDataSetHasNineExercises
+[       OK ] LoadFromCSV.SuppliedDataSetHasNineExercises (0 ms)
+[----------] 11 tests from LoadFromCSV (2 ms total)
+
+[----------] 6 tests from OneRepMax
+[ RUN      ] OneRepMax.ReturnsZeroForMissingExercise
+[       OK ] OneRepMax.ReturnsZeroForMissingExercise (0 ms)
+[ RUN      ] OneRepMax.ReturnsZeroForExerciseWithNoSets
+[       OK ] OneRepMax.ReturnsZeroForExerciseWithNoSets (0 ms)
+[ RUN      ] OneRepMax.AppliesEpleyToAMultiRepSet
+[       OK ] OneRepMax.AppliesEpleyToAMultiRepSet (0 ms)
+[ RUN      ] OneRepMax.SingleRepSetReturnsItsWeightUnscaled
+[       OK ] OneRepMax.SingleRepSetReturnsItsWeightUnscaled (0 ms)
+[ RUN      ] OneRepMax.PicksTheHighestEstimateAcrossSets
+[       OK ] OneRepMax.PicksTheHighestEstimateAcrossSets (0 ms)
+[ RUN      ] OneRepMax.HeavierIsNotAlwaysTheBestEstimate
+[       OK ] OneRepMax.HeavierIsNotAlwaysTheBestEstimate (0 ms)
+[----------] 6 tests from OneRepMax (0 ms total)
+
+[----------] 2 tests from Structure
+[ RUN      ] Structure.NewTreeIsEmpty
+[       OK ] Structure.NewTreeIsEmpty (0 ms)
+[ RUN      ] Structure.NewTreeHasNoExercises
+[       OK ] Structure.NewTreeHasNoExercises (0 ms)
+[----------] 2 tests from Structure (0 ms total)
+
+[----------] 5 tests from TotalVolume
+[ RUN      ] TotalVolume.ReturnsZeroForMissingExercise
+[       OK ] TotalVolume.ReturnsZeroForMissingExercise (0 ms)
+[ RUN      ] TotalVolume.ReturnsZeroForExerciseWithNoSets
+[       OK ] TotalVolume.ReturnsZeroForExerciseWithNoSets (0 ms)
+[ RUN      ] TotalVolume.MultipliesWeightByRepsForOneSet
+[       OK ] TotalVolume.MultipliesWeightByRepsForOneSet (0 ms)
+[ RUN      ] TotalVolume.SumsAcrossSets
+[       OK ] TotalVolume.SumsAcrossSets (0 ms)
+[ RUN      ] TotalVolume.CountsOnlyTheNamedExercise
+[       OK ] TotalVolume.CountsOnlyTheNamedExercise (0 ms)
+[----------] 5 tests from TotalVolume (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 66 tests from 11 test suites ran. (4 ms total)
+[  PASSED  ] 66 tests.

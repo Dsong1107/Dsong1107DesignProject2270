@@ -1,0 +1,107 @@
+$ ./run_app
+Loaded 39 sets across 9 exercises.
+
+==== Lifting Log ====
+1. Show full log
+2. Look up an exercise
+3. Best set
+4. Estimated one-rep max
+5. Total volume
+6. Add a set
+7. Delete a set
+8. Quit
+> Barbell Row
+    2026-09-09  165 x 8
+    2026-09-16  170 x 8
+    2026-09-23  170 x 9
+    2026-09-30  175 x 8
+Bench Press
+    2026-09-07  185 x 5
+    2026-09-14  185 x 6
+    2026-09-21  190 x 5
+    2026-09-28  195 x 5
+    2026-10-05  195 x 6
+Deadlift
+    2026-09-11  315 x 5
+    2026-09-18  325 x 5
+    2026-09-25  330 x 5
+    2026-10-02  340 x 3
+Front Squat
+    2026-09-11  205 x 5
+    2026-09-18  210 x 5
+    2026-09-25  215 x 5
+    2026-10-02  215 x 6
+Incline Bench Press
+    2026-09-07  155 x 8
+    2026-09-14  160 x 8
+    2026-09-21  160 x 9
+    2026-09-28  165 x 8
+    2026-10-05  165 x 9
+Overhead Press
+    2026-09-07  115 x 5
+    2026-09-14  115 x 6
+    2026-09-21  120 x 5
+    2026-09-28  120 x 6
+    2026-10-05  125 x 5
+Pull Up
+    2026-09-09  25 x 8
+    2026-09-16  25 x 9
+    2026-09-23  30 x 8
+    2026-09-30  30 x 9
+Romanian Deadlift
+    2026-09-09  205 x 8
+    2026-09-16  215 x 8
+    2026-09-23  215 x 10
+    2026-09-30  225 x 8
+Squat
+    2026-09-11  265 x 5
+    2026-09-18  270 x 5
+    2026-09-25  275 x 5
+    2026-10-02  280 x 5
+
+==== Lifting Log ====
+1. Show full log
+2. Look up an exercise
+3. Best set
+4. Estimated one-rep max
+5. Total volume
+6. Add a set
+7. Delete a set
+8. Quit
+> Exercise:
+2026-10-05  195 x 6
+
+==== Lifting Log ====
+1. Show full log
+2. Look up an exercise
+3. Best set
+4. Estimated one-rep max
+5. Total volume
+6. Add a set
+7. Delete a set
+8. Quit
+> Exercise:
+Estimated one-rep max: 234
+
+==== Lifting Log ====
+1. Show full log
+2. Look up an exercise
+3. Best set
+4. Estimated one-rep max
+5. Total volume
+6. Add a set
+7. Delete a set
+8. Quit
+> Exercise:
+Total volume: 5870
+
+==== Lifting Log ====
+1. Show full log
+2. Look up an exercise
+3. Best set
+4. Estimated one-rep max
+5. Total volume
+6. Add a set
+7. Delete a set
+8. Quit
+> Goodbye!
