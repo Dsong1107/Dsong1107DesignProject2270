@@ -30,3 +30,25 @@ int LiftTree::count(const ExerciseNode* node) {
     if (node == nullptr) return 0;
     return 1 + count(node->left) + count(node->right);
 }
+
+static ExerciseNode* makeNode(const std::string& name) {
+    ExerciseNode* node = new ExerciseNode();
+    node->name = name;
+    return node;
+}
+
+ExerciseNode* LiftTree::insert(ExerciseNode* node, const std::string& name, bool& added) {
+    if (node == nullptr) {
+        added = true;
+        return makeNode(name);
+    }
+    if (name < node->name)      node->left  = insert(node->left,  name, added);
+    else if (name > node->name) node->right = insert(node->right, name, added);
+    return node;
+}
+
+bool LiftTree::addExercise(const std::string& name) {
+    bool added = false;
+    root = insert(root, name, added);
+    return added;
+}

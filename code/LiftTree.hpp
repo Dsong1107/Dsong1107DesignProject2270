@@ -36,10 +36,14 @@ public:
     bool isEmpty() const;
     int  exerciseCount() const;
 
+    // --- mutation ---
+    bool addExercise(const std::string& name);
+
 
 private:
     ExerciseNode* root;
 
+    static ExerciseNode* insert(ExerciseNode* node, const std::string& name, bool& added);
     static void destroy(ExerciseNode* node);
     static int  count(const ExerciseNode* node);
 };
