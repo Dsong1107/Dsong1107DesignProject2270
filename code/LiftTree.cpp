@@ -171,3 +171,14 @@ double LiftTree::totalVolume(const std::string& name) const {
         total += s.weight * s.reps;
     return total;
 }
+
+bool LiftTree::deleteSet(const std::string& name, const std::string& date) {
+    ExerciseNode* node = findNode(root, name);
+    if (node == nullptr) return false;
+    for (std::vector<SetEntry>::iterator it = node->sets.begin(); it != node->sets.end(); ++it)
+        if (it->date == date) {
+            node->sets.erase(it);
+            return true;
+        }
+    return false;
+}

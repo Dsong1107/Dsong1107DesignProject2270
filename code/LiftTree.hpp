@@ -39,6 +39,7 @@ public:
     // --- mutation ---
     bool addExercise(const std::string& name);
     bool addSet(const std::string& name, const SetEntry& set);
+    bool deleteSet(const std::string& name, const std::string& date);
 
     // --- lookup ---
     const ExerciseNode* findExercise(const std::string& name) const;
