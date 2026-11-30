@@ -43,6 +43,8 @@ public:
     // --- lookup ---
     const ExerciseNode* findExercise(const std::string& name) const;
 
+    // --- io ---
+    void displayAll(std::ostream& os) const;
 
 private:
     ExerciseNode* root;
@@ -51,6 +53,8 @@ private:
     static ExerciseNode* findNode(ExerciseNode* node, const std::string& name);
     static void destroy(ExerciseNode* node);
     static int  count(const ExerciseNode* node);
+    static void inorder(const ExerciseNode* node, std::ostream& os);
+    static void printSets(const ExerciseNode* node, std::ostream& os);
 };
 
 #endif // LIFTTREE_HPP

@@ -69,3 +69,24 @@ bool LiftTree::addSet(const std::string& name, const SetEntry& set) {
     findNode(root, name)->sets.push_back(set);
     return true;
 }
+
+void LiftTree::printSets(const ExerciseNode* node, std::ostream& os) {
+    for (const SetEntry& s : node->sets)
+        os << "    " << s.date << "  " << s.weight << " x " << s.reps << "\n";
+}
+
+void LiftTree::inorder(const ExerciseNode* node, std::ostream& os) {
+    if (node == nullptr) return;
+    inorder(node->left, os);
+    os << node->name << "\n";
+    printSets(node, os);
+    inorder(node->right, os);
+}
+
+void LiftTree::displayAll(std::ostream& os) const {
+    if (root == nullptr) {
+        os << "No exercises logged.\n";
+        return;
+    }
+    inorder(root, os);
+}
